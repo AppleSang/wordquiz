@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Word Quest — Play, Learn, Win!</title>
+  <meta name="description" content="Word Quest is an educational English adventure game for 2–4 teams. Play, learn, and win!">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2324292f'/%3E%3Cpath d='M12 4.8l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 10l5-.7L12 4.8z' fill='%23e3b341'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <a class="brand" href="#" id="brandHome" aria-label="Word Quest home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v18H6.5A2.5 2.5 0 0 1 4 18.5v-13Z" fill="#ffffff" opacity=".92"/>
+            <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v18h4.5a2.5 2.5 0 0 0 2.5-2.5v-13Z" fill="#ffffff" opacity=".55"/>
+            <path d="m12 7.1 1.15 2.33 2.57.37-1.86 1.81.44 2.56L12 12.96l-2.3 1.21.44-2.56-1.86-1.81 2.57-.37L12 7.1Z" fill="#24292f"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">WordQuest</span>
+          <span class="brand-slash">/</span>
+          <span class="brand-repo">play-learn-win</span>
+        </span>
+        <span class="visibility-pill">Public</span>
+      </a>
+      <div class="header-right">
+        <div class="stars-chip" id="starsChip" title="Stars collected by all teams">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/>
+          </svg>
+          <span id="headerStars">0</span>
+          <span class="stars-label">stars</span>
+        </div>
+        <button class="sound-btn" id="soundBtn" type="button" aria-label="Toggle sound" aria-pressed="true" title="Toggle sound">
+          <svg class="icon-on" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+            <path d="M18.5 6a9 9 0 0 1 0 12"/>
+          </svg>
+          <svg class="icon-off" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none"/>
+            <path d="m16 9 5 6M21 9l-5 6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="tabs-wrap">
+    <nav class="tabs" aria-label="Sections">
+      <button class="tab is-active" type="button" id="playTab">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM6.5 4.7v6.6c0 .4.4.6.8.4l5.2-3.3a.5.5 0 0 0 0-.8L7.3 4.3a.5.5 0 0 0-.8.4Z"/>
+        </svg>
+        Play
+      </button>
+      <button class="tab" type="button" id="howTab">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm1.5.75v9.75h3.758a3.75 3.75 0 0 1 2.242.744V3.75a2.25 2.25 0 0 0-1.75-.85Zm13 9.75V2.5h-3.75c-.684 0-1.31.29-1.75.85v9.244a3.75 3.75 0 0 1 2.242-.744Z"/>
+        </svg>
+        How to play
+      </button>
+    </nav>
+  </div>
+
+  <main class="page">
+    <section id="screen-setup" class="screen">
+      <div class="setup-layout">
+        <div class="card setup-card">
+          <div class="hero">
+            <div class="hero-eyebrow"><span class="eyebrow-dot"></span> Educational adventure game · 2–4 teams</div>
+            <h1 class="hero-title">Word Quest</h1>
+            <p class="hero-tagline">Play, Learn, Win!</p>
+            <p class="hero-sub">Learn English through fun challenges. Collect stars, beat the timer, and lead your team to victory.</p>
+            <div class="level-chips">
+              <span class="level-chip"><span class="chip-emoji chip-vocab">📚</span> Vocabulary</span>
+              <span class="level-chip"><span class="chip-emoji chip-grammar">✏️</span> Grammar</span>
+              <span class="level-chip"><span class="chip-emoji chip-speaking">🎤</span> Speaking</span>
+            </div>
+          </div>
+          <div class="setup-body">
+            <div class="setup-heading-row">
+              <div>
+                <h2>Set up your teams</h2>
+                <p class="muted">Pick 2–4 teams. Every team answers one question in each level.</p>
+              </div>
+              <div class="segmented" role="group" aria-label="Number of teams">
+                <button class="seg-btn is-active" type="button" data-count="2">2</button>
+                <button class="seg-btn" type="button" data-count="3">3</button>
+                <button class="seg-btn" type="button" data-count="4">4</button>
+              </div>
+            </div>
+            <div id="teamInputs" class="team-inputs"></div>
+            <div class="setup-actions">
+              <button id="startBtn" class="btn btn-primary btn-large" type="button">Start the quest</button>
+              <span class="setup-hint">3 levels · 10 points per correct answer · ⭐ 1 star</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="setup-aside">
+          <div class="card about-card">
+            <div class="about-head">
+              <h3>About</h3>
+              <span class="badge">v1.0</span>
+            </div>
+            <p>An educational English game for students aged 12–22. Build vocabulary, grammar, and speaking confidence — together.</p>
+            <div class="about-facts">
+              <div><span class="fact-num">3</span><span class="muted">levels</span></div>
+              <div><span class="fact-num">2–4</span><span class="muted">teams</span></div>
+              <div><span class="fact-num">+10</span><span class="muted">per answer</span></div>
+            </div>
+            <button class="btn btn-block" type="button" id="howBtn2">How to play</button>
+          </div>
+          <div class="card slogan-card">
+            <span class="slogan-mark">“</span>
+            <p>Don't be afraid of English.<br>Play it, learn it, and win it!</p>
+            <span class="slogan-by">— Team Word Quest</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="screen-game" class="screen hidden">
+      <div class="game-layout">
+        <div class="game-main">
+          <div class="stepper card" id="stepper" aria-label="Level progress"></div>
+          <div class="card question-card" id="questionCard">
+            <div class="q-top">
+              <span id="levelBadge" class="badge badge-level">Level 1 · Vocabulary</span>
+              <span id="qProgress" class="muted q-progress">Question 1 of 2</span>
+              <span class="points-badge">+10 pts</span>
+            </div>
+            <div class="timer-row">
+              <div class="timer-track" aria-hidden="true"><div id="timerFill" class="timer-fill"></div></div>
+              <span id="timerText" class="timer-text" aria-live="off">20s</span>
+            </div>
+            <div id="questionBody" class="question-body"></div>
+            <div id="hintBox" class="hint-box hidden"></div>
+            <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+            <div class="q-bottom">
+              <button id="hintBtn" class="btn btn-hint" type="button">💡 Hint <span class="hint-count" id="hintCount">1</span></button>
+              <button id="nextBtn" class="btn btn-primary hidden" type="button">Next →</button>
+            </div>
+          </div>
+          <div class="turn-strip card">
+            <span class="turn-label">Now playing</span>
+            <span id="turnTeam" class="turn-team"></span>
+            <span id="turnLevel" class="turn-level muted"></span>
+          </div>
+        </div>
+
+        <aside class="game-aside">
+          <div class="card score-card">
+            <div class="card-head"><h3>Scores</h3><span class="muted small">⭐ stars</span></div>
+            <div id="teamScores" class="team-scores"></div>
+          </div>
+          <div class="card mission-card">
+            <div class="card-head"><h3>Mission</h3><span class="badge">3 levels</span></div>
+            <p class="muted small">Collect stars and complete every English challenge.</p>
+            <div id="missionList" class="mission-list"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="screen-results" class="screen hidden">
+      <div class="results-layout">
+        <div class="card results-hero">
+          <div class="results-eyebrow">Quest complete</div>
+          <h1>English stars! 🌟</h1>
+          <p class="muted" id="resultsSub"></p>
+          <div id="championBox" class="champion-box"></div>
+        </div>
+
+        <div class="card standings-card">
+          <div class="card-head"><h3>Final standings</h3><span class="muted small">points · stars</span></div>
+          <div id="standings" class="standings"></div>
+        </div>
+
+        <div class="card badges-card">
+          <div class="card-head"><h3>Badges earned</h3><span class="badge" id="badgeCount">0</span></div>
+          <div id="badges" class="badges-grid"></div>
+        </div>
+
+        <div class="results-actions">
+          <button id="againBtn" class="btn btn-primary btn-large" type="button">Play again</button>
+          <button id="newTeamsBtn" class="btn btn-large" type="button">Change teams</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 Word Quest — Play, Learn, Win!</span>
+      <span class="footer-links">
+        <a href="#" id="footerHow">How to play</a>
+        <span class="footer-dot">·</span>
+        <span>Made with ❤️ for our English class</span>
+      </span>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop hidden" id="howModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="howTitle">
+      <div class="modal-head">
+        <h2 id="howTitle">How to play</h2>
+        <button class="icon-close" type="button" id="howClose" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <ol class="how-list">
+          <li><b>Set up 2–4 teams.</b> Give each team a name and get ready to take turns.</li>
+          <li><b>Complete 3 levels.</b> Vocabulary, Grammar, and Speaking — one question per team, per level.</li>
+          <li><b>Answer in time.</b> Every correct answer earns <b>10 points</b> and <b>⭐ 1 star</b>.</li>
+          <li><b>Use a hint.</b> Each team gets one hint per question. Hints never cost points.</li>
+          <li><b>Win the quest.</b> The team with the most points becomes the English star.</li>
+        </ol>
+        <div class="how-callout">💡 <span><b>Speaking level:</b> the team answers out loud. Reveal the sample answer, then judge the team fairly.</span></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-primary" type="button" id="howOk">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <script src="game.js"></script>
+</body>
+</html>
